@@ -9,7 +9,9 @@
     "lint": "eslint",
     "test": "vitest run",
     "typecheck": "next typegen && tsc --noEmit",
-    "codegen": "graphql-codegen"
+    "codegen": "graphql-codegen",
+    "storybook": "storybook dev -p 6006",
+    "storybook:build": "storybook build"
   },
   "dependencies": {
     "@apollo/client": "^4.3.11",
@@ -19,6 +21,7 @@
     "next-auth": "^4.24.15",
     "react": "19.3.1",
     "react-dom": "19.3.1",
+    "react-icons": "^5.7.0",
     "rxjs": "^7.8.2",
     "server-only": "^0.0.1"
   },
@@ -26,14 +29,21 @@
     "@graphql-codegen/cli": "^8.0.0",
     "@graphql-codegen/client-preset": "^7.0.1",
     "@graphql-typed-document-node/core": "^3.2.0",
+    "@storybook/addon-a11y": "^11.0.5",
+    "@storybook/addon-docs": "^11.0.5",
+    "@storybook/nextjs-vite": "^11.0.5",
     "@tailwindcss/turbopack": "4.3.3",
+    "@tailwindcss/vite": "4.3.3",
     "@types/node": "^24.0.0",
     "@types/react": "^19",
     "@types/react-dom": "^19",
     "eslint": "^10",
     "eslint-config-next": "16.5.1",
+    "eslint-plugin-storybook": "^11.0.5",
+    "storybook": "^11.0.5",
     "tailwindcss": "4.3.3",
     "typescript": "catalog:",
+    "vite": "^8.4.2",
     "vitest": "^4.1.12"
   }
 }

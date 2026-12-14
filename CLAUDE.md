@@ -18,6 +18,7 @@ pnpm test                # test:api inclui os e2e e exige o banco no ar
 pnpm db:up               # Postgres na porta 5433 (a 5432 pertence a outro projeto)
 pnpm db:migrate          # migrate dev + generate
 pnpm codegen             # tipos do front a partir de apps/api/schema.gql
+pnpm storybook           # catálogo de componentes em :6006
 
 # Um único arquivo ou teste
 pnpm --filter api exec vitest run src/config/env.spec.ts -t "nome do teste"
@@ -89,6 +90,8 @@ Há dois clientes Apollo, em `apps/web/src/lib/apollo`:
 `cacheComponents` está ativo: leituras de cookies, sessão ou `searchParams` precisam ficar em um componente dentro de `<Suspense>`, senão o build falha.
 
 Componentes seguem atomic design em `src/components/{atoms,molecules,organisms,templates}`. O nível "pages" é o `src/app`. As cores são tokens definidos em `globals.css` (`bg-surface`, `text-muted`, `bg-brand`), com modo escuro automático.
+
+Cada átomo e molécula do design tem um `*.stories.tsx` ao lado, exibido no Storybook. O Storybook usa Vite, então o Tailwind entra nele por `@tailwindcss/vite` (em `.storybook/main.ts`), e não pela configuração do Turbopack. Imagens só de exemplo ficam em `.storybook/public`.
 
 ## API
 

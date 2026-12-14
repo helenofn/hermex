@@ -11,6 +11,7 @@ catalog:
 allowBuilds:
   sharp: false
   unrs-resolver: false
+  esbuild: false
   '@apollo/protobufjs': false
   # Baixam o schema engine usado pelas migrations.
   '@prisma/engines': true

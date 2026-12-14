@@ -3,10 +3,10 @@
 :root {
   --background: #f7f7f5;
   --surface: #ffffff;
-  --foreground: #16181d;
-  --muted: #5d636f;
-  --border: #e2e2dd;
-  --brand: #b8420f;
+  --foreground: #000000;
+  --muted: #444444;
+  --border: #e7e7e7;
+  --brand: #f29849;
   --brand-foreground: #ffffff;
   --danger: #b3261e;
 }
@@ -18,7 +18,7 @@
     --foreground: #eeeeea;
     --muted: #a0a6b1;
     --border: #2d313a;
-    --brand: #ff8a52;
+    --brand: #f29849;
     --brand-foreground: #16181d;
     --danger: #ff8f87;
   }
@@ -33,7 +33,25 @@
   --color-brand: var(--brand);
   --color-brand-foreground: var(--brand-foreground);
   --color-danger: var(--danger);
-  --font-sans: var(--font-geist-sans);
+  --font-sans: var(--font-inter);
+  --font-heading: var(--font-exo-2);
+}
+
+/* Valores do Figma que não mudam no modo escuro. */
+@theme {
+  --color-brand-dark: #e28634;
+  --color-secondary: #1d2f40;
+  --color-secondary-dark: #23384d;
+  /* Fundo das fotos: claro também no modo escuro, para carros pretos. */
+  --color-media: #e7e7e7;
+
+  --text-heading-xs: 1.5625rem;
+  --text-heading-xs--line-height: 1.25;
+  --text-heading-xxl: clamp(2.5rem, 6vw, 4.75rem);
+  --text-heading-xxl--line-height: 1.25;
+
+  --spacing-control: 43px;
+  --shadow-card: 0 0 20px #84848433;
 }
 
 body {

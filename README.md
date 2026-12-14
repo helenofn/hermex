@@ -36,6 +36,7 @@ Use o ID em `GOOGLE_CLIENT_ID` nos **dois** apps (a API recusa tokens emitidos p
 | `pnpm db:migrate` | Cria e aplica migrations e gera o client do Prisma |
 | `pnpm db:studio` | Abre o Prisma Studio |
 | `pnpm codegen` | Gera os tipos do front a partir de `apps/api/schema.gql` |
+| `pnpm storybook`, `storybook:build` | Abre o catálogo de componentes em :6006, ou gera a versão estática |
 
 `pnpm test:api` precisa do banco no ar: os testes e2e criam e removem os próprios registros no banco de desenvolvimento.
 

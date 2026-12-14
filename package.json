@@ -24,6 +24,8 @@
     "db:migrate": "pnpm --filter api db:migrate",
     "db:generate": "pnpm --filter api db:generate",
     "db:studio": "pnpm --filter api db:studio",
-    "codegen": "pnpm --filter web codegen"
+    "codegen": "pnpm --filter web codegen",
+    "storybook": "pnpm --filter web storybook",
+    "storybook:build": "pnpm --filter web storybook:build"
   }
 }
