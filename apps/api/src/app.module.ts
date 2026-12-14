@@ -4,6 +4,7 @@ import { Module } from '@nestjs/common';
 import { ConfigModule } from '@nestjs/config';
 import { GraphQLModule } from '@nestjs/graphql';
 import { AuthModule } from './auth/auth.module.js';
+import { CategoriesModule } from './categories/categories.module.js';
 import { validateEnv } from './config/env.js';
 import { HealthResolver } from './health/health.resolver.js';
 import { PrismaModule } from './prisma/prisma.module.js';
@@ -27,6 +28,7 @@ const isProduction = process.env.NODE_ENV === 'production';
     PrismaModule,
     UsersModule,
     AuthModule,
+    CategoriesModule,
   ],
   providers: [HealthResolver],
 })

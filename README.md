@@ -14,7 +14,7 @@ Requisitos: Node 24.15 ou superior, pnpm 12 e Docker.
 
 1. Instale as dependências com `pnpm install`.
 2. Copie cada `.env.example` para `.env` (na raiz, em `apps/api` e em `apps/web`) e preencha os valores vazios.
-3. Suba o banco e aplique as migrations: `pnpm db:up` e `pnpm db:migrate`.
+3. Suba o banco, aplique as migrations e crie os dados iniciais: `pnpm db:up`, `pnpm db:migrate` e `pnpm db:seed`.
 4. Inicie os dois apps com `pnpm dev`.
 
 ### Credenciais do Google
@@ -34,6 +34,7 @@ Use o ID em `GOOGLE_CLIENT_ID` nos **dois** apps (a API recusa tokens emitidos p
 | `pnpm build`, `lint`, `test` | Roda nos dois apps. Há variantes `:web` e `:api` |
 | `pnpm db:up`, `db:down` | Sobe e derruba o Postgres, mantendo os dados |
 | `pnpm db:migrate` | Cria e aplica migrations e gera o client do Prisma |
+| `pnpm db:seed` | Cria os dados iniciais (categorias). Pode rodar mais de uma vez |
 | `pnpm db:studio` | Abre o Prisma Studio |
 | `pnpm codegen` | Gera os tipos do front a partir de `apps/api/schema.gql` |
 | `pnpm storybook`, `storybook:build` | Abre o catálogo de componentes em :6006, ou gera a versão estática |

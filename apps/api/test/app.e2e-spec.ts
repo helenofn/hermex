@@ -45,8 +45,14 @@ describe('API (e2e)', () => {
     return req.send({ query, variables });
   };
   const login = () => gql(LOGIN, { idToken: 'token' });
-  const cleanUp = () =>
-    prisma.user.deleteMany({ where: { googleId: { startsWith: PREFIX } } });
+  const cleanUp = async () => {
+    await prisma.user.deleteMany({
+      where: { googleId: { startsWith: PREFIX } },
+    });
+    await prisma.category.deleteMany({
+      where: { name: { startsWith: PREFIX } },
+    });
+  };
 
   beforeAll(async () => {
     const module = await Test.createTestingModule({ imports: [AppModule] })
@@ -67,6 +73,22 @@ describe('API (e2e)', () => {
   it('health responde sem autenticação', async () => {
     const { body } = await gql('{ health }');
     expect(body.data).toEqual({ health: true });
+  });
+
+  it('categories lista por nome, sem autenticação', async () => {
+    const names = ['c', 'a', 'b'].map((letter) => `${PREFIX}-${letter}`);
+    await prisma.category.createMany({ data: names.map((name) => ({ name })) });
+
+    const { body } = await gql('{ categories { id name } }');
+    expect(body.errors).toBeUndefined();
+
+    // O banco também pode ter as categorias do seed.
+    const created = body.data.categories.filter((c: { name: string }) =>
+      c.name.startsWith(PREFIX),
+    );
+    expect(created).toEqual(
+      [...names].sort().map((name) => ({ id: expect.any(String), name })),
+    );
   });
 
   it('o primeiro login cria o usuário e o token dá acesso a me', async () => {

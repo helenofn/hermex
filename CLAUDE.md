@@ -17,6 +17,7 @@ pnpm lint                # oxlint na API, ESLint no web
 pnpm test                # test:api inclui os e2e e exige o banco no ar
 pnpm db:up               # Postgres na porta 5433 (a 5432 pertence a outro projeto)
 pnpm db:migrate          # migrate dev + generate
+pnpm db:seed             # dados iniciais (prisma/seed.ts), idempotente
 pnpm codegen             # tipos do front a partir de apps/api/schema.gql
 pnpm storybook           # catálogo de componentes em :6006
 
