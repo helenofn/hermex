@@ -1,0 +1,20 @@
+1 - Inicio de tudo:
+Vamos iniciar o nosso projeto descrito em @PRD.md . O projeto está vazio, mas vc tem instruções para começar. Pergunte se tiver lacunas ao invés de assumir informações.
+
+2 - init
+
+3 - Vamos atualizar o @Claude.md
+na API, para criar novos módulos (domains) use o o comando do nest generate ao invés de fazer manualmente.
+Regra geral importante: Para instalar libs node.js, use sempre o pnpm install e NUNCA edite o packade.json
+
+4 - Iniciando git:
+Inicie um git a partir da raiz do monorepo;
+configure o remote para https://github.com/helenofn/hermex.git
+
+(vc tem o MCP configurado e o GitHub esta logado e disponível para uso)
+
+Tudo o que fizemos até agora, faz parte da aula 1, então crie uma branch com este nome e faça o push.
+
+Verifique se o next ou o neste por acaso não tem uma pasta .git e um repo já iniocializado, não queremos isso. queremos apenas o git do monorepo inteiro.
+
+Use conventional commits em pt-br.

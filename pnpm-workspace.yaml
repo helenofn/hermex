@@ -1,0 +1,17 @@
+packages:
+  - apps/*
+
+# Versões que precisam ser idênticas nos dois apps.
+catalog:
+  # @apollo/server 5 ainda não aceita o graphql 17.
+  graphql: ^16.15.0
+  # @nestjs/graphql e typescript-eslint ainda não aceitam o TypeScript 7.
+  typescript: ~6.0.3
+
+allowBuilds:
+  sharp: false
+  unrs-resolver: false
+  '@apollo/protobufjs': false
+  # Baixam o schema engine usado pelas migrations.
+  '@prisma/engines': true
+  prisma: true

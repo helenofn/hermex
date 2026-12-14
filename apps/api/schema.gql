@@ -1,0 +1,35 @@
+# ------------------------------------------------------
+# THIS FILE WAS AUTOMATICALLY GENERATED (DO NOT MODIFY)
+# ------------------------------------------------------
+
+type AuthPayload {
+  accessToken: String!
+  expiresAt: DateTime!
+  user: User!
+}
+
+"""
+A date-time string at UTC, such as 2019-12-03T09:54:33Z, compliant with the date-time format.
+"""
+scalar DateTime
+
+type Mutation {
+  """Troca um ID token do Google por um token da API"""
+  loginWithGoogle(idToken: String!): AuthPayload!
+}
+
+type Query {
+  """Verdadeiro quando a API e o banco respondem"""
+  health: Boolean!
+
+  """Usuário autenticado"""
+  me: User!
+}
+
+type User {
+  createdAt: DateTime!
+  email: String!
+  id: ID!
+  name: String!
+  picture: String
+}

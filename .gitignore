@@ -1,0 +1,14 @@
+node_modules/
+dist/
+.next/
+coverage/
+*.tsbuildinfo
+*.log
+.DS_Store
+
+# Segredos: só os modelos .env.example são versionados
+.env
+.env.*
+!.env.example
+
+.claude/settings.local.json
