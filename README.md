@@ -34,7 +34,7 @@ Use o ID em `GOOGLE_CLIENT_ID` nos **dois** apps (a API recusa tokens emitidos p
 | `pnpm build`, `lint`, `test` | Roda nos dois apps. Há variantes `:web` e `:api` |
 | `pnpm db:up`, `db:down` | Sobe e derruba o Postgres, mantendo os dados |
 | `pnpm db:migrate` | Cria e aplica migrations e gera o client do Prisma |
-| `pnpm db:seed` | Cria os dados iniciais (categorias). Pode rodar mais de uma vez |
+| `pnpm db:seed` | Cria os dados iniciais (categorias e locais). Pode rodar mais de uma vez |
 | `pnpm db:studio` | Abre o Prisma Studio |
 | `pnpm codegen` | Gera os tipos do front a partir de `apps/api/schema.gql` |
 | `pnpm storybook`, `storybook:build` | Abre o catálogo de componentes em :6006, ou gera a versão estática |

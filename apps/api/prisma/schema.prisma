@@ -28,3 +28,16 @@ model Category {
 
   @@map("categories")
 }
+
+model Location {
+  id        String   @id @default(uuid(7)) @db.Uuid
+  name      String   @unique
+  address   String
+  city      String
+  /// Sigla da UF, ex.: SP.
+  state     String   @db.Char(2)
+  createdAt DateTime @default(now()) @map("created_at")
+  updatedAt DateTime @updatedAt @map("updated_at")
+
+  @@map("locations")
+}

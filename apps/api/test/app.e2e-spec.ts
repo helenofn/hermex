@@ -52,6 +52,9 @@ describe('API (e2e)', () => {
     await prisma.category.deleteMany({
       where: { name: { startsWith: PREFIX } },
     });
+    await prisma.location.deleteMany({
+      where: { name: { startsWith: PREFIX } },
+    });
   };
 
   beforeAll(async () => {
@@ -89,6 +92,41 @@ describe('API (e2e)', () => {
     expect(created).toEqual(
       [...names].sort().map((name) => ({ id: expect.any(String), name })),
     );
+  });
+
+  it('locations lista por nome, sem autenticação', async () => {
+    const locations = ['c', 'a', 'b'].map((letter) => ({
+      name: `${PREFIX}-${letter}`,
+      address: `Rua ${letter}, 1`,
+      city: 'Curitiba',
+      state: 'PR',
+    }));
+    await prisma.location.createMany({ data: locations });
+
+    const { body } = await gql('{ locations { id name address city state } }');
+    expect(body.errors).toBeUndefined();
+
+    // O banco também pode ter os locais do seed.
+    const created = body.data.locations.filter((l: { name: string }) =>
+      l.name.startsWith(PREFIX),
+    );
+    const [c, a, b] = locations;
+    expect(created).toEqual(
+      [a, b, c].map((location) => ({ id: expect.any(String), ...location })),
+    );
+  });
+
+  it('o banco recusa dois locais com o mesmo nome', async () => {
+    const data = {
+      name: `${PREFIX}-repetido`,
+      address: 'Rua 1',
+      city: 'Curitiba',
+      state: 'PR',
+    };
+    await prisma.location.create({ data });
+    await expect(prisma.location.create({ data })).rejects.toMatchObject({
+      code: 'P2002',
+    });
   });
 
   it('o primeiro login cria o usuário e o token dá acesso a me', async () => {

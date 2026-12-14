@@ -9,6 +9,7 @@ import { validateEnv } from './config/env.js';
 import { HealthResolver } from './health/health.resolver.js';
 import { PrismaModule } from './prisma/prisma.module.js';
 import { UsersModule } from './users/users.module.js';
+import { LocationsModule } from './locations/locations.module.js';
 
 const isProduction = process.env.NODE_ENV === 'production';
 
@@ -29,6 +30,7 @@ const isProduction = process.env.NODE_ENV === 'production';
     UsersModule,
     AuthModule,
     CategoriesModule,
+    LocationsModule,
   ],
   providers: [HealthResolver],
 })

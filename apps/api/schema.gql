@@ -18,6 +18,16 @@ A date-time string at UTC, such as 2019-12-03T09:54:33Z, compliant with the date
 """
 scalar DateTime
 
+type Location {
+  address: String!
+  city: String!
+  id: ID!
+  name: String!
+
+  """Sigla da UF, ex.: SP"""
+  state: String!
+}
+
 type Mutation {
   """Troca um ID token do Google por um token da API"""
   loginWithGoogle(idToken: String!): AuthPayload!
@@ -29,6 +39,9 @@ type Query {
 
   """Verdadeiro quando a API e o banco respondem"""
   health: Boolean!
+
+  """Locais de retirada e devolução, em ordem alfabética"""
+  locations: [Location!]!
 
   """Usuário autenticado"""
   me: User!
