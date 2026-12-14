@@ -18,3 +18,16 @@ Tudo o que fizemos até agora, faz parte da aula 1, então crie uma branch com e
 Verifique se o next ou o neste por acaso não tem uma pasta .git e um repo já iniocializado, não queremos isso. queremos apenas o git do monorepo inteiro.
 
 Use conventional commits em pt-br.
+
+
+5 - Criando a página inicial a partir do figma:
+Planeje todos os átomos e molocolas apenas relacionados a sta tela:
+https://www.figma.com/design/3bEMtO17Aycg12C87Dr9Q0/Hermex-%7C-Locadora-de-ve%C3%ADculos--Acervo---Fa%C3%A7a-uma-c%C3%B3pia---Community-?node-id=2-3&t=IV4B9VWlab4KcFTe-4
+
+Queremos organizar os componentes em atomic desing e estamos usando tailwind. Foque apenas nos componentes, não precisa implementar a página agora. Quando terminar os componentes, configrure um storybook e adicione os componentes lá.
+
+6 - Analise suas ferramentas do linear, pois precisamos:
+
+atualizar o projeto https://linear.app/hermex-leno/project/home-page-ebbadd67621c/overview com a descrição contida no arquivo @docs/épicos/EP01-pagina-home.md
+
+depois, criar as issues usando os arquivos com padrão de nome US-* repeitando a devida milestone (já criadas no linear, backend e frontend) aqui localmente esta dividida em duas pastas @docs/stories/backend e frontend.
